@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="logo-mark.png" />
+  <title>مرکز تخصصی جراحی دست و شانه | Hand & Shoulder Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-dark: #1e3a8a;
+      --primary-light: #3b82f6;
+      --accent: #0ea5e9;
+      --bg: #f0f7ff;
+      --bg-soft: #e0f2fe;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --white: #ffffff;
+      --shadow: 0 10px 40px -10px rgba(30, 64, 175, 0.15);
+      --radius: 16px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Vazirmatn', 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body[dir="ltr"] {
+      font-family: 'Inter', 'Vazirmatn', system-ui, sans-serif;
+    }
+
+    /* ========== HEADER ========== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(30, 64, 175, 0.08);
+      transition: var(--transition);
+    }
+
+    .header.scrolled {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--primary-dark);
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.2;
+      color: var(--primary-dark);
+    }
+
+    .logo-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.92rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      color: var(--primary);
+      background: var(--bg-soft);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 3px;
+      border: 1px solid rgba(30, 64, 175, 0.12);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      box-shadow: 0 4px 14px rgba(30, 64, 175, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(30, 64, 175, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    /* ========== BRAND LOGO ========== */
+    .logo-img {
+      display: block;
+      height: 52px;
+      width: auto;
+    }
+
+    .hero-hand-icon img {
+      width: 70%;
+      height: 70%;
+      object-fit: contain;
+    }
+
+    .footer-logo {
+      display: inline-block;
+      background: white;
+      padding: 0.7rem 1.1rem;
+      border-radius: 14px;
+    }
+
+    .footer-logo img {
+      display: block;
+      height: 52px;
+      width: auto;
+    }
+
+    @media (max-width: 480px) {
+      .logo-img { height: 36px; }
+    }
+
+    /* ========== HERO ========== */
+    /* The artwork is 16:9 with the doctors on its left ~64% and clear space on the right,
+       so the hero is sized to that ratio: the image fills the hero edge to edge (no
+       visible borders) and the text sits in the empty area beside the doctors. */
+    .hero {
+      position: relative;
+      min-height: clamp(600px, 56.25vw, 940px);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #d3dffa;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left top;
+      display: block;
+    }
+
+    /* English (LTR): text moves to the left, so mirror the artwork */
+    body[dir="ltr"] .hero-bg img {
+      transform: scaleX(-1);
+    }
+
+    /* Soft tint behind the text column for readability */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        270deg,
+        rgba(236, 243, 255, 0.78) 0%,
+        rgba(236, 243, 255, 0.55) 28%,
+        rgba(236, 243, 255, 0) 52%
+      );
+      pointer-events: none;
+    }
+
+    body[dir="ltr"] .hero-overlay {
+      background: linear-gradient(
+        90deg,
+        rgba(236, 243, 255, 0.78) 0%,
+        rgba(236, 243, 255, 0.55) 28%,
+        rgba(236, 243, 255, 0) 52%
+      );
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      margin: 0 auto;
+      padding: 6.5rem 3.5vw 3rem;
+      display: flex;
+      justify-content: flex-start; /* RTL: right side, LTR: left side */
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: white;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--primary);
+      box-shadow: 0 2px 12px rgba(30, 64, 175, 0.12);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-badge svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: var(--primary-light);
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    /* Hand icon - top corner on the text side */
+    .hero-hand-icon {
+      position: absolute;
+      top: 6.2rem;
+      right: 2rem;
+      z-index: 10;
+      width: 58px;
+      height: 58px;
+      background: white;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 30px rgba(30, 64, 175, 0.22);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    body[dir="ltr"] .hero-hand-icon {
+      right: auto;
+      left: 2rem;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Tablet & mobile: image on top (doctors fully visible), text below */
+    @media (max-width: 1100px) {
+      .hero {
+        min-height: auto;
+        flex-direction: column;
+        align-items: stretch;
+        background: linear-gradient(180deg, #dfe8fb 0%, #eef4ff 100%);
+        padding-bottom: 2rem;
+      }
+
+      .hero-bg {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        max-height: 520px;
+        margin-top: 5rem;
+      }
+
+      /* fade the bottom edge of the image into the text area */
+      .hero-bg::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 22%;
+        background: linear-gradient(180deg, rgba(223, 232, 251, 0) 0%, #dfe8fb 100%);
+        pointer-events: none;
+      }
+
+      body[dir="ltr"] .hero-bg img {
+        transform: none;
+      }
+
+      .hero-overlay {
+        display: none;
+      }
+
+      .hero-inner {
+        justify-content: center;
+        text-align: center;
+        padding: 0.5rem 1.25rem 1.5rem;
+      }
+
+      .hero-content {
+        max-width: 560px;
+        margin: 0 auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-hand-icon {
+        top: 5.2rem;
+        right: 1rem;
+        width: 48px;
+        height: 48px;
+      }
+
+      body[dir="ltr"] .hero-hand-icon {
+        left: 1rem;
+        right: auto;
+      }
+    }
+
+    /* ========== FEATURES ========== */
+    .features {
+      padding: 3.5rem 1.5rem;
+      background: white;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 -10px 40px rgba(0,0,0,0.04);
+    }
+
+    .features-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .feature-card {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.65s ease;
+      border: 1px solid transparent;
+      opacity: 0;
+      transform: translateX(34px);
+      will-change: transform, opacity;
+    }
+
+    .feature-card:nth-child(even) {
+      transform: translateX(-34px);
+    }
+
+    .feature-card.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .feature-card:nth-child(1) { transition-delay: 0ms; }
+    .feature-card:nth-child(2) { transition-delay: 100ms; }
+    .feature-card:nth-child(3) { transition-delay: 200ms; }
+    .feature-card:nth-child(4) { transition-delay: 300ms; }
+
+    .feature-card:hover {
+      background: white;
+      border-color: rgba(30, 64, 175, 0.12);
+      box-shadow: var(--shadow);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease;
+    }
+
+    .feature-card.is-visible .feature-icon {
+      animation: feature-icon-pop 0.65s both;
+      animation-delay: 180ms;
+    }
+
+    @keyframes feature-icon-pop {
+      0% { opacity: 0.5; transform: scale(0.82) rotate(-7deg); }
+      70% { opacity: 1; transform: scale(1.06) rotate(2deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .feature-card,
+      .feature-card:nth-child(even) {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .feature-card.is-visible .feature-icon {
+        animation: none;
+      }
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 1rem;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .feature-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .feature-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ========== SECTION COMMON ========== */
+    .section {
+      padding: 5rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--bg-soft);
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* ========== ABOUT ========== */
+    .about {
+      background: var(--bg);
+    }
+
+    .about-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-image {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .about-image img {
+      width: 100%;
+      display: block;
+    }
+
+    .about-content h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-item {
+      background: white;
+      border-radius: 14px;
+      padding: 1.25rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    }
+
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ========== SERVICES ========== */
+    .services-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      border: 1px solid rgba(30, 64, 175, 0.08);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--bg-soft);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .service-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* ========== DOCTORS ========== */
+    .doctors {
+      background: var(--bg);
+    }
+
+    .doctors-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .doctor-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .doctor-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .doctor-img {
+      height: 260px;
+      background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .doctor-img img {
+      height: 100%;
+      width: auto;
+      object-fit: cover;
+    }
+
+    .doctor-info {
+      padding: 1.5rem 1.25rem;
+    }
+
+    .doctor-info h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .doctor-info .specialty {
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .doctor-info p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ========== CTA ========== */
+    .cta {
+      padding: 5rem 1.5rem;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--accent) 100%);
+      color: white;
+      text-align: center;
+    }
+
+    .cta-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .cta p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+
+    .cta .btn-white {
+      font-size: 1rem;
+      padding: 0.85rem 2rem;
+    }
+
+    /* ========== CONTACT ========== */
+    .contact-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+    }
+
+    .contact-info h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-item-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--bg-soft);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .contact-item h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .contact-form {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: var(--transition);
+      background: #f8fafc;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+    }
+
+    .form-group textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 4rem 1.5rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .logo-title {
+      color: white;
+    }
+
+    .footer-brand p {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .footer h4 {
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer ul li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer ul a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .footer ul a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    /* ========== SQUARE UI POLISH ========== */
+    :root {
+      --radius: 8px;
+      --transition: all 0.28s cubic-bezier(0.2, 0.65, 0.25, 1);
+    }
+
+    .nav a,
+    .lang-switcher,
+    .lang-btn,
+    .btn,
+    .footer-logo,
+    .feature-card,
+    .feature-icon,
+    .section-label,
+    .about-image,
+    .stat-item,
+    .service-card,
+    .service-icon,
+    .doctor-card,
+    .contact-item-icon,
+    .contact-form,
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border-radius: 8px;
+    }
+
+    .lang-switcher { border-radius: 8px; }
+    .lang-btn { border-radius: 5px; }
+    .feature-icon,
+    .service-icon { border-radius: 8px; }
+    .section-label { border-radius: 6px; }
+    .about-image,
+    .doctor-card,
+    .contact-form { border-radius: 10px; }
+    .btn { border-radius: 7px; }
+
+    /* Scroll motion across the page, not only the feature strip */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+      will-change: opacity, transform;
+    }
+
+    .scroll-reveal.from-left { transform: translateX(-30px); }
+    .scroll-reveal.from-right { transform: translateX(30px); }
+    .scroll-reveal.is-in-view {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .service-card.scroll-reveal:nth-child(2),
+    .doctor-card.scroll-reveal:nth-child(2) { transition-delay: 100ms; }
+    .service-card.scroll-reveal:nth-child(3),
+    .doctor-card.scroll-reveal:nth-child(3) { transition-delay: 180ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-reveal,
+      .scroll-reveal.from-left,
+      .scroll-reveal.from-right {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      .features-inner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .doctors-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .nav a { white-space: nowrap; }
+
+    @media (max-width: 1100px) {
+      .header-actions .btn { display: none; }
+      .logo-title { white-space: nowrap; }
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 1rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav.open {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .features-inner,
+      .services-grid,
+      .doctors-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 0.75rem;
+        text-align: center;
+      }
+
+      .logo-sub {
+        display: none;
+      }
+
+      /* keep the header on one line so it doesn't cover the hero image */
+      .header-inner {
+        padding: 0.7rem 1rem;
+        gap: 0.5rem;
+      }
+
+      .header-actions .btn {
+        display: none;
+      }
+
+      .hero-bg { margin-top: 3.7rem; }
+
+      .hero-hand-icon { top: 4.8rem; }
+
+      .logo-title {
+        white-space: nowrap;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+
+<link href="https://fonts.googleapis.com/css2?family=Gulzar&display=swap" rel="stylesheet">
+<style id="about-framed">
+#about{background:#fff;padding-top:0;overflow:visible}
+#about .about-grid{align-items:start}
+#about .about-content{order:1;padding-top:64px;text-align:start}
+#about .about-image{order:2;position:relative;z-index:3;margin-top:-90px;width:100%;max-width:380px;justify-self:center;background:#fff;padding:12px;box-shadow:0 18px 40px -20px rgba(15,23,42,.35)}
+#about .about-image img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:0}
+#about .section-label{background:none;padding:0;font-family:'Gulzar',serif;font-size:1.5rem;line-height:2.2;letter-spacing:0}
+#about .about-more{display:inline-block;margin:8px 0 28px;padding:12px 30px;background:var(--text);color:#fff;font-weight:700;text-decoration:none}
+@media(max-width:900px){#about .about-image{order:-1;margin-top:-40px;max-width:300px}#about .about-content{padding-top:8px}}
+</style>
+
+<style id="hang-cards">
+.hang-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1150px;margin:0 auto;padding-top:56px;position:relative}
+.hang-row::before{content:"";position:absolute;top:8px;inset-inline:0;height:1px;background:#94a3b8}
+.hang{position:relative;perspective:1200px;cursor:pointer;transform:rotate(-2deg)}
+.hang:nth-child(even){transform:rotate(1.5deg) translateY(20px)}
+.hang::before{content:"";position:absolute;bottom:100%;left:50%;width:1px;height:48px;background:#94a3b8}
+.hang::after{content:"";position:absolute;top:-6px;left:calc(50% - 7px);width:14px;height:14px;border:2px solid #94a3b8;border-radius:50%;background:#fff;z-index:2}
+.hang-inner{display:grid;transform-style:preserve-3d;transition:transform .7s}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;box-shadow:0 18px 40px -22px rgba(15,23,42,.35);display:flex;flex-direction:column;text-align:start}
+.face h3{font-size:1.05rem;margin:12px 0 4px}
+.face .specialty{font-size:.85rem;color:var(--text-muted)}
+.photo{aspect-ratio:4/5;background:#e0f2fe;border-radius:10px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.back{transform:rotateY(180deg);background:linear-gradient(135deg,#dbeafe,#dcfce7,#fef9c3,#ede9fe)}
+.avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;background:#fff}
+.back p{font-size:.92rem;margin-top:14px;line-height:1.9}
+.back a{margin-top:auto;font-weight:700;color:var(--primary)}
+@media(hover:hover){.hang:hover .hang-inner{transform:rotateY(180deg)}}
+.hang.flip .hang-inner{transform:rotateY(180deg)}
+@media(max-width:950px){.hang-row{grid-template-columns:repeat(2,1fr);row-gap:64px}}
+@media(max-width:560px){.hang-row{grid-template-columns:1fr;max-width:300px}}
+@media(prefers-reduced-motion:reduce){.hang-inner{transition:none}}
+</style>
+</head>
+<body dir="rtl" lang="fa">
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="#home" class="logo" aria-label="کلینیک دست و شانه Sadra Handclinic">
+        <img class="logo-img" src="logo.png" alt="کلینیک دست و شانه - Sadra Handclinic" />
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#home" class="active" data-i18n="navHome">صفحه اصلی</a>
+        <a href="#services" data-i18n="navServices">خدمات ما</a>
+        <a href="#about" data-i18n="navAbout">درباره ما</a>
+        <a href="#doctors" data-i18n="navDoctors">تیم پزشکی</a>
+        <a href="#contact" data-i18n="navContact">تماس با ما</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="fa">FA</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ar">AR</button>
+        </div>
+        <a href="#contact" class="btn btn-primary" data-i18n="bookBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          رزرو نوبت آنلاین
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <!-- Full-bleed hero artwork -->
+    <div class="hero-bg">
+      <img src="hero.png" alt="تیم تخصصی جراحی دست و شانه" />
+    </div>
+    <div class="hero-overlay"></div>
+
+    <!-- Hand icon top-right -->
+    <div class="hero-hand-icon">
+      <img src="logo-mark.png" alt="" width="40" height="40" />
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8L12 2Z"/></svg>
+          <span data-i18n="heroBadge">بازگشت به حرکت، با دقت و تخصص</span>
+        </div>
+        <h1>
+          <span data-i18n="heroTitle1">مرکز تخصصی جراحی</span>
+          <span data-i18n="heroTitle2">دست و شانه</span>
+        </h1>
+        <p class="hero-desc" data-i18n="heroDesc">
+          ارائه بهترین روش‌های درمانی و جراحی‌های پیشرفته توسط تیمی مجرب و متخصص در حوزه جراحی دست، شانه و اندام فوقانی
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary" data-i18n="bookBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            رزرو نوبت آنلاین
+          </a>
+          <a href="#about" class="btn btn-outline" data-i18n="introBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z"/></svg>
+            معرفی مرکز
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="about-grid">
+      <div class="about-image">
+        <img src="hero.png" alt="درباره مرکز" />
+      </div>
+      <div class="about-content">
+        <span class="section-label" data-i18n="aboutLabel">درباره ما</span>
+        <h2 data-i18n="aboutTitle">تخصص در جراحی دست، شانه و اندام فوقانی</h2>
+        <p data-i18n="aboutP1">
+          مرکز تخصصی جراحی دست و شانه با بهره‌گیری از تیمی مجرب از جراحان ارتوپد فوق‌تخصص، پیشرفته‌ترین روش‌های تشخیصی و درمانی را در اختیار بیماران قرار می‌دهد.
+        </p>
+        <p data-i18n="aboutP2">
+          ما معتقدیم هر بیمار داستان منحصربه‌فردی دارد و درمان باید متناسب با شرایط فردی او طراحی شود. از آسیب‌های ورزشی تا بیماری‌های مزمن، در کنار شما هستیم.
+        </p>
+        <a class="about-more" href="#services" data-i18n="navServices">خدمات ما</a>
+        <div class="stats">
+          <div class="stat-item">
+            <div class="stat-num">15+</div>
+            <div class="stat-label" data-i18n="stat1">سال تجربه</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">8000+</div>
+            <div class="stat-label" data-i18n="stat2">جراحی موفق</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">98%</div>
+            <div class="stat-label" data-i18n="stat3">رضایت بیماران</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES (moved out of hero) -->
+  <section class="features">
+    <div class="features-inner">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 data-i18n="feat1Title">تخصص و تجربه بالا</h3>
+        <p data-i18n="feat1Desc">سال‌ها تجربه در جراحی‌های پیچیده دست و شانه</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 data-i18n="feat2Title">پشتیبانی حرفه‌ای</h3>
+        <p data-i18n="feat2Desc">همراهی کامل از تشخیص تا بهبودی کامل</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3 data-i18n="feat3Title">روش‌های درمانی پیشرفته</h3>
+        <p data-i18n="feat3Desc">استفاده از جدیدترین تکنیک‌های جراحی</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h3 data-i18n="feat4Title">خدمات با کیفیت</h3>
+        <p data-i18n="feat4Desc">تمرکز بر رضایت و بهبود کیفیت زندگی بیماران</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="section-header">
+      <span class="section-label" data-i18n="servicesLabel">خدمات ما</span>
+      <h2 data-i18n="servicesTitle">خدمات تخصصی مرکز</h2>
+      <p data-i18n="servicesDesc">طیف کامل خدمات تشخیصی، درمانی و جراحی برای دست، مچ، آرنج و شانه</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        </div>
+        <h3 data-i18n="srv1Title">جراحی دست و مچ</h3>
+        <p data-i18n="srv1Desc">درمان سندرم تونل کارپال، آسیب تاندون، شکستگی‌ها و ناهنجاری‌های مادرزادی با تکنیک‌های میکروسکوپی</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <h3 data-i18n="srv2Title">جراحی شانه و آرنج</h3>
+        <p data-i18n="srv2Desc">آرتروسکوپی شانه، ترمیم پارگی روتاتور کاف، دررفتگی مکرر و تعویض مفصل شانه</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3 data-i18n="srv3Title">آسیب‌های ورزشی</h3>
+        <p data-i18n="srv3Desc">تشخیص و درمان تخصصی آسیب‌های ورزشی اندام فوقانی با بازگشت سریع به فعالیت</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 14a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm1-4h-2V8h2z"/></svg>
+        </div>
+        <h3 data-i18n="srv4Title">جراحی اعصاب محیطی</h3>
+        <p data-i18n="srv4Desc">ترمیم آسیب‌های عصبی، انتقال تاندون و بازسازی عملکرد دست پس از آسیب‌های شدید</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3 data-i18n="srv5Title">درمان‌های غیرجراحی</h3>
+        <p data-i18n="srv5Desc">فیزیوتراپی تخصصی، تزریق‌های هدایت‌شده با سونوگرافی و توانبخشی پیشرفته</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+        </div>
+        <h3 data-i18n="srv6Title">مشاوره و تشخیص</h3>
+        <p data-i18n="srv6Desc">ارزیابی دقیق با تصویربرداری پیشرفته و برنامه‌ریزی درمانی شخصی‌سازی شده</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTORS -->
+  <section class="section doctors" id="doctors">
+    <div class="section-header">
+      <span class="section-label" data-i18n="doctorsLabel">تیم پزشکی</span>
+      <h2 data-i18n="doctorsTitle">جراحان متخصص ما</h2>
+      <p data-i18n="doctorsDesc">تیمی از بهترین فوق‌تخصص‌های جراحی دست و شانه</p>
+    </div>
+    <div class="hang-row">
+      <div class="hang" tabindex="0" onclick="this.classList.toggle('flip')" onkeydown="if(event.key==='Enter')this.classList.toggle('flip')">
+        <div class="hang-inner">
+          <div class="face front"><div class="photo"><img src="doctor1.webp" alt="" loading="lazy"></div>
+            <h3 data-i18n="doc1Name">دکتر متخصص جراحی دست</h3><div class="specialty" data-i18n="doc1Spec">فوق‌تخصص جراحی دست و اعصاب محیطی</div></div>
+          <div class="face back"><img class="avatar" src="doctor1.webp" alt="" loading="lazy">
+            <h3 data-i18n="doc1Name">دکتر متخصص جراحی دست</h3><div class="specialty" data-i18n="doc1Spec">فوق‌تخصص جراحی دست و اعصاب محیطی</div>
+            <p data-i18n="doc1Desc">بیش از ۱۵ سال تجربه در جراحی‌های پیچیده دست و میکروسکوپی</p><a href="#contact" data-i18n="navContact" onclick="event.stopPropagation()">تماس با ما</a></div>
+        </div>
+      </div>
+      <div class="hang" tabindex="0" onclick="this.classList.toggle('flip')" onkeydown="if(event.key==='Enter')this.classList.toggle('flip')">
+        <div class="hang-inner">
+          <div class="face front"><div class="photo"><img src="doctor2.webp" alt="" loading="lazy"></div>
+            <h3 data-i18n="doc2Name">دکتر متخصص جراحی شانه</h3><div class="specialty" data-i18n="doc2Spec">فوق‌تخصص جراحی شانه و آرنج</div></div>
+          <div class="face back"><img class="avatar" src="doctor2.webp" alt="" loading="lazy">
+            <h3 data-i18n="doc2Name">دکتر متخصص جراحی شانه</h3><div class="specialty" data-i18n="doc2Spec">فوق‌تخصص جراحی شانه و آرنج</div>
+            <p data-i18n="doc2Desc">متخصص آرتروسکوپی و تعویض مفصل شانه با نتایج درخشان</p><a href="#contact" data-i18n="navContact" onclick="event.stopPropagation()">تماس با ما</a></div>
+        </div>
+      </div>
+      <div class="hang" tabindex="0" onclick="this.classList.toggle('flip')" onkeydown="if(event.key==='Enter')this.classList.toggle('flip')">
+        <div class="hang-inner">
+          <div class="face front"><div class="photo"><img src="doctor3.webp" alt="" loading="lazy"></div>
+            <h3 data-i18n="doc3Name">دکتر متخصص ارتوپدی</h3><div class="specialty" data-i18n="doc3Spec">فوق‌تخصص جراحی اندام فوقانی</div></div>
+          <div class="face back"><img class="avatar" src="doctor3.webp" alt="" loading="lazy">
+            <h3 data-i18n="doc3Name">دکتر متخصص ارتوپدی</h3><div class="specialty" data-i18n="doc3Spec">فوق‌تخصص جراحی اندام فوقانی</div>
+            <p data-i18n="doc3Desc">تخصص در آسیب‌های ورزشی و ترمیم تاندون‌ها و رباط‌ها</p><a href="#contact" data-i18n="navContact" onclick="event.stopPropagation()">تماس با ما</a></div>
+        </div>
+      </div>
+      <div class="hang" tabindex="0" onclick="this.classList.toggle('flip')" onkeydown="if(event.key==='Enter')this.classList.toggle('flip')">
+        <div class="hang-inner">
+          <div class="face front"><div class="photo"><img src="doctor4.webp" alt="" loading="lazy"></div>
+            <h3 data-i18n="doc4Name">پزشک چهارم (نام)</h3><div class="specialty" data-i18n="doc4Spec">تخصص (تکمیل شود)</div></div>
+          <div class="face back"><img class="avatar" src="doctor4.webp" alt="" loading="lazy">
+            <h3 data-i18n="doc4Name">پزشک چهارم (نام)</h3><div class="specialty" data-i18n="doc4Spec">تخصص (تکمیل شود)</div>
+            <p data-i18n="doc4Desc">معرفی کوتاه (تکمیل شود)</p><a href="#contact" data-i18n="navContact" onclick="event.stopPropagation()">تماس با ما</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="cta-inner">
+      <h2 data-i18n="ctaTitle">آماده بازگشت به زندگی فعال هستید؟</h2>
+      <p data-i18n="ctaDesc">همین امروز نوبت مشاوره خود را رزرو کنید و اولین قدم را به سوی بهبودی بردارید.</p>
+      <a href="#contact" class="btn btn-white" data-i18n="ctaBtn">رزرو نوبت رایگان</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="section-header">
+      <span class="section-label" data-i18n="contactLabel">تماس با ما</span>
+      <h2 data-i18n="contactTitle">رزرو نوبت و ارتباط</h2>
+      <p data-i18n="contactDesc">برای دریافت نوبت یا مشاوره با ما در تماس باشید</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3 data-i18n="contactInfoTitle">اطلاعات تماس</h3>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <h4 data-i18n="phoneLabel">تلفن</h4>
+            <p dir="ltr">+98 35 3627 5100</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <h4 data-i18n="emailLabel">ایمیل</h4>
+            <p>info@handclinic.ir</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h4 data-i18n="addressLabel">آدرس</h4>
+            <p data-i18n="addressValue">تهران، ایران</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h4 data-i18n="hoursLabel">ساعات کاری</h4>
+            <p data-i18n="hoursValue">شنبه تا چهارشنبه: ۹ صبح تا ۷ عصر</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="event.preventDefault(); alert(translations[currentLang].formSuccess);">
+        <div class="form-group">
+          <label data-i18n="formName">نام و نام خانوادگی</label>
+          <input type="text" required />
+        </div>
+        <div class="form-group">
+          <label data-i18n="formPhone">شماره تماس</label>
+          <input type="tel" required />
+        </div>
+        <div class="form-group">
+          <label data-i18n="formService">نوع خدمت</label>
+          <select>
+            <option data-i18n="formOpt1">مشاوره عمومی</option>
+            <option data-i18n="formOpt2">جراحی دست</option>
+            <option data-i18n="formOpt3">جراحی شانه</option>
+            <option data-i18n="formOpt4">آسیب ورزشی</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="formMessage">پیام (اختیاری)</label>
+          <textarea></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%" data-i18n="formSubmit">ارسال درخواست نوبت</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="footer-logo" aria-label="کلینیک دست و شانه Sadra Handclinic">
+          <img src="logo.png" alt="کلینیک دست و شانه - Sadra Handclinic" />
+        </a>
+        <p data-i18n="footerDesc">مرکز تخصصی جراحی ارتوپدی دست، شانه و اندام فوقانی با تیمی مجرب و تجهیزات پیشرفته.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footerLinks">دسترسی سریع</h4>
+        <ul>
+          <li><a href="#home" data-i18n="navHome">صفحه اصلی</a></li>
+          <li><a href="#services" data-i18n="navServices">خدمات ما</a></li>
+          <li><a href="#about" data-i18n="navAbout">درباره ما</a></li>
+          <li><a href="#doctors" data-i18n="navDoctors">تیم پزشکی</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footerServices">خدمات</h4>
+        <ul>
+          <li><a href="#services" data-i18n="srv1Title">جراحی دست و مچ</a></li>
+          <li><a href="#services" data-i18n="srv2Title">جراحی شانه و آرنج</a></li>
+          <li><a href="#services" data-i18n="srv3Title">آسیب‌های ورزشی</a></li>
+          <li><a href="#services" data-i18n="srv5Title">درمان‌های غیرجراحی</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footerContact">تماس</h4>
+        <ul>
+          <li dir="ltr">+98 35 3627 5100</li>
+          <li>info@handclinic.ir</li>
+          <li data-i18n="addressValue">تهران، ایران</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="copyright">© ۱۴۰۴ مرکز جراحی دست و شانه. تمامی حقوق محفوظ است.</span>
+      <span>handclinic.ir</span>
+    </div>
+  </footer>
+
+  <script>
+    // ========== TRANSLATIONS ==========
+    const translations = {
+      fa: {
+        logoTitle: "مرکز جراحی دست و شانه",
+        logoSub: "تخصصی ارتوپدی اندام فوقانی",
+        navHome: "صفحه اصلی",
+        navServices: "خدمات ما",
+        navAbout: "درباره ما",
+        navDoctors: "تیم پزشکی",
+        navContact: "تماس با ما",
+        bookBtn: "رزرو نوبت آنلاین",
+        heroBadge: "بازگشت به حرکت، با دقت و تخصص",
+        heroTitle1: "مرکز تخصصی جراحی",
+        heroTitle2: "دست و شانه",
+        heroDesc: "ارائه بهترین روش‌های درمانی و جراحی‌های پیشرفته توسط تیمی مجرب و متخصص در حوزه جراحی دست، شانه و اندام فوقانی",
+        introBtn: "معرفی مرکز",
+        feat1Title: "تخصص و تجربه بالا",
+        feat1Desc: "سال‌ها تجربه در جراحی‌های پیچیده دست و شانه",
+        feat2Title: "پشتیبانی حرفه‌ای",
+        feat2Desc: "همراهی کامل از تشخیص تا بهبودی کامل",
+        feat3Title: "روش‌های درمانی پیشرفته",
+        feat3Desc: "استفاده از جدیدترین تکنیک‌های جراحی",
+        feat4Title: "خدمات با کیفیت",
+        feat4Desc: "تمرکز بر رضایت و بهبود کیفیت زندگی بیماران",
+        aboutLabel: "درباره ما",
+        aboutTitle: "تخصص در جراحی دست، شانه و اندام فوقانی",
+        aboutP1: "مرکز تخصصی جراحی دست و شانه با بهره‌گیری از تیمی مجرب از جراحان ارتوپد فوق‌تخصص، پیشرفته‌ترین روش‌های تشخیصی و درمانی را در اختیار بیماران قرار می‌دهد.",
+        aboutP2: "ما معتقدیم هر بیمار داستان منحصربه‌فردی دارد و درمان باید متناسب با شرایط فردی او طراحی شود. از آسیب‌های ورزشی تا بیماری‌های مزمن، در کنار شما هستیم.",
+        stat1: "سال تجربه",
+        stat2: "جراحی موفق",
+        stat3: "رضایت بیماران",
+        servicesLabel: "خدمات ما",
+        servicesTitle: "خدمات تخصصی مرکز",
+        servicesDesc: "طیف کامل خدمات تشخیصی، درمانی و جراحی برای دست، مچ، آرنج و شانه",
+        srv1Title: "جراحی دست و مچ",
+        srv1Desc: "درمان سندرم تونل کارپال، آسیب تاندون، شکستگی‌ها و ناهنجاری‌های مادرزادی با تکنیک‌های میکروسکوپی",
+        srv2Title: "جراحی شانه و آرنج",
+        srv2Desc: "آرتروسکوپی شانه، ترمیم پارگی روتاتور کاف، دررفتگی مکرر و تعویض مفصل شانه",
+        srv3Title: "آسیب‌های ورزشی",
+        srv3Desc: "تشخیص و درمان تخصصی آسیب‌های ورزشی اندام فوقانی با بازگشت سریع به فعالیت",
+        srv4Title: "جراحی اعصاب محیطی",
+        srv4Desc: "ترمیم آسیب‌های عصبی، انتقال تاندون و بازسازی عملکرد دست پس از آسیب‌های شدید",
+        srv5Title: "درمان‌های غیرجراحی",
+        srv5Desc: "فیزیوتراپی تخصصی، تزریق‌های هدایت‌شده با سونوگرافی و توانبخشی پیشرفته",
+        srv6Title: "مشاوره و تشخیص",
+        srv6Desc: "ارزیابی دقیق با تصویربرداری پیشرفته و برنامه‌ریزی درمانی شخصی‌سازی شده",
+        doctorsLabel: "تیم پزشکی",
+        doctorsTitle: "جراحان متخصص ما",
+        doctorsDesc: "تیمی از بهترین فوق‌تخصص‌های جراحی دست و شانه",
+        doc1Name: "دکتر متخصص جراحی دست",
+        doc1Spec: "فوق‌تخصص جراحی دست و اعصاب محیطی",
+        doc1Desc: "بیش از ۱۵ سال تجربه در جراحی‌های پیچیده دست و میکروسکوپی",
+        doc2Name: "دکتر متخصص جراحی شانه",
+        doc2Spec: "فوق‌تخصص جراحی شانه و آرنج",
+        doc2Desc: "متخصص آرتروسکوپی و تعویض مفصل شانه با نتایج درخشان",
+        doc3Name: "دکتر متخصص ارتوپدی",
+        doc3Spec: "فوق‌تخصص جراحی اندام فوقانی",
+        doc3Desc: "تخصص در آسیب‌های ورزشی و ترمیم تاندون‌ها و رباط‌ها",
+        doc4Name: "پزشک چهارم (نام)",
+        doc4Spec: "تخصص (تکمیل شود)",
+        doc4Desc: "معرفی کوتاه (تکمیل شود)",
+        ctaTitle: "آماده بازگشت به زندگی فعال هستید؟",
+        ctaDesc: "همین امروز نوبت مشاوره خود را رزرو کنید و اولین قدم را به سوی بهبودی بردارید.",
+        ctaBtn: "رزرو نوبت رایگان",
+        contactLabel: "تماس با ما",
+        contactTitle: "رزرو نوبت و ارتباط",
+        contactDesc: "برای دریافت نوبت یا مشاوره با ما در تماس باشید",
+        contactInfoTitle: "اطلاعات تماس",
+        phoneLabel: "تلفن",
+        emailLabel: "ایمیل",
+        addressLabel: "آدرس",
+        addressValue: "تهران، ایران",
+        hoursLabel: "ساعات کاری",
+        hoursValue: "شنبه تا چهارشنبه: ۹ صبح تا ۷ عصر",
+        formName: "نام و نام خانوادگی",
+        formPhone: "شماره تماس",
+        formService: "نوع خدمت",
+        formOpt1: "مشاوره عمومی",
+        formOpt2: "جراحی دست",
+        formOpt3: "جراحی شانه",
+        formOpt4: "آسیب ورزشی",
+        formMessage: "پیام (اختیاری)",
+        formSubmit: "ارسال درخواست نوبت",
+        formSuccess: "درخواست شما با موفقیت ثبت شد. به زودی با شما تماس می‌گیریم.",
+        footerDesc: "مرکز تخصصی جراحی ارتوپدی دست، شانه و اندام فوقانی با تیمی مجرب و تجهیزات پیشرفته.",
+        footerLinks: "دسترسی سریع",
+        footerServices: "خدمات",
+        footerContact: "تماس",
+        copyright: "© ۱۴۰۴ مرکز جراحی دست و شانه. تمامی حقوق محفوظ است."
+      },
+      en: {
+        logoTitle: "Hand & Shoulder Clinic",
+        logoSub: "Upper Limb Orthopedic Specialty",
+        navHome: "Home",
+        navServices: "Services",
+        navAbout: "About Us",
+        navDoctors: "Our Team",
+        navContact: "Contact",
+        bookBtn: "Book Online",
+        heroBadge: "Return to Motion, with Precision & Expertise",
+        heroTitle1: "Specialized Center for",
+        heroTitle2: "Hand & Shoulder Surgery",
+        heroDesc: "Providing the best advanced treatments and surgical methods by an experienced and specialized team in hand, shoulder and upper limb surgery",
+        introBtn: "About the Center",
+        feat1Title: "High Expertise & Experience",
+        feat1Desc: "Years of experience in complex hand and shoulder surgeries",
+        feat2Title: "Professional Support",
+        feat2Desc: "Full accompaniment from diagnosis to complete recovery",
+        feat3Title: "Advanced Treatment Methods",
+        feat3Desc: "Using the latest surgical techniques",
+        feat4Title: "Quality Services",
+        feat4Desc: "Focus on patient satisfaction and quality of life",
+        aboutLabel: "About Us",
+        aboutTitle: "Specialized in Hand, Shoulder & Upper Limb Surgery",
+        aboutP1: "The Hand & Shoulder Surgery Center utilizes an experienced team of fellowship-trained orthopedic surgeons to provide the most advanced diagnostic and treatment methods.",
+        aboutP2: "We believe every patient has a unique story and treatment should be tailored to their individual condition. From sports injuries to chronic diseases, we are by your side.",
+        stat1: "Years Experience",
+        stat2: "Successful Surgeries",
+        stat3: "Patient Satisfaction",
+        servicesLabel: "Our Services",
+        servicesTitle: "Specialized Center Services",
+        servicesDesc: "Full range of diagnostic, therapeutic and surgical services for hand, wrist, elbow and shoulder",
+        srv1Title: "Hand & Wrist Surgery",
+        srv1Desc: "Treatment of carpal tunnel syndrome, tendon injuries, fractures and congenital deformities with microsurgical techniques",
+        srv2Title: "Shoulder & Elbow Surgery",
+        srv2Desc: "Shoulder arthroscopy, rotator cuff repair, recurrent dislocation and shoulder joint replacement",
+        srv3Title: "Sports Injuries",
+        srv3Desc: "Specialized diagnosis and treatment of upper limb sports injuries with rapid return to activity",
+        srv4Title: "Peripheral Nerve Surgery",
+        srv4Desc: "Nerve injury repair, tendon transfer and hand function reconstruction after severe injuries",
+        srv5Title: "Non-Surgical Treatments",
+        srv5Desc: "Specialized physiotherapy, ultrasound-guided injections and advanced rehabilitation",
+        srv6Title: "Consultation & Diagnosis",
+        srv6Desc: "Accurate evaluation with advanced imaging and personalized treatment planning",
+        doctorsLabel: "Medical Team",
+        doctorsTitle: "Our Specialist Surgeons",
+        doctorsDesc: "A team of the best fellowship-trained hand and shoulder surgeons",
+        doc1Name: "Hand Surgery Specialist",
+        doc1Spec: "Fellowship in Hand & Peripheral Nerve Surgery",
+        doc1Desc: "Over 15 years of experience in complex hand and microsurgery",
+        doc2Name: "Shoulder Surgery Specialist",
+        doc2Spec: "Fellowship in Shoulder & Elbow Surgery",
+        doc2Desc: "Specialist in arthroscopy and shoulder joint replacement with outstanding results",
+        doc3Name: "Orthopedic Specialist",
+        doc3Spec: "Fellowship in Upper Limb Surgery",
+        doc3Desc: "Expertise in sports injuries and tendon & ligament repair",
+        doc4Name: "Fourth doctor (name)",
+        doc4Spec: "Specialty (to be added)",
+        doc4Desc: "Short bio (to be added)",
+        ctaTitle: "Ready to Return to an Active Life?",
+        ctaDesc: "Book your consultation appointment today and take the first step toward recovery.",
+        ctaBtn: "Book Free Appointment",
+        contactLabel: "Contact Us",
+        contactTitle: "Book Appointment & Contact",
+        contactDesc: "Contact us to get an appointment or consultation",
+        contactInfoTitle: "Contact Information",
+        phoneLabel: "Phone",
+        emailLabel: "Email",
+        addressLabel: "Address",
+        addressValue: "Tehran, Iran",
+        hoursLabel: "Working Hours",
+        hoursValue: "Sat–Wed: 9 AM – 7 PM",
+        formName: "Full Name",
+        formPhone: "Phone Number",
+        formService: "Service Type",
+        formOpt1: "General Consultation",
+        formOpt2: "Hand Surgery",
+        formOpt3: "Shoulder Surgery",
+        formOpt4: "Sports Injury",
+        formMessage: "Message (optional)",
+        formSubmit: "Submit Appointment Request",
+        formSuccess: "Your request has been successfully submitted. We will contact you soon.",
+        footerDesc: "Specialized orthopedic surgery center for hand, shoulder and upper limb with an experienced team and advanced equipment.",
+        footerLinks: "Quick Links",
+        footerServices: "Services",
+        footerContact: "Contact",
+        copyright: "© 2025 Hand & Shoulder Clinic. All rights reserved."
+      },
+      ar: {
+        logoTitle: "مركز جراحة اليد والكتف",
+        logoSub: "تخصص جراحة العظام للأطراف العلوية",
+        navHome: "الرئيسية",
+        navServices: "خدماتنا",
+        navAbout: "من نحن",
+        navDoctors: "الفريق الطبي",
+        navContact: "اتصل بنا",
+        bookBtn: "حجز موعد أونلاين",
+        heroBadge: "العودة إلى الحركة بدقة وتخصص",
+        heroTitle1: "المركز التخصصي لجراحة",
+        heroTitle2: "اليد والكتف",
+        heroDesc: "تقديم أفضل طرق العلاج والجراحات المتقدمة من قبل فريق متمرس ومتخصص في جراحة اليد والكتف والأطراف العلوية",
+        introBtn: "تعريف المركز",
+        feat1Title: "تخصص وخبرة عالية",
+        feat1Desc: "سنوات من الخبرة في جراحات اليد والكتف المعقدة",
+        feat2Title: "دعم احترافي",
+        feat2Desc: "مرافقة كاملة من التشخيص حتى الشفاء التام",
+        feat3Title: "طرق علاجية متقدمة",
+        feat3Desc: "استخدام أحدث تقنيات الجراحة",
+        feat4Title: "خدمات عالية الجودة",
+        feat4Desc: "التركيز على رضا المرضى وتحسين جودة حياتهم",
+        aboutLabel: "من نحن",
+        aboutTitle: "التخصص في جراحة اليد والكتف والأطراف العلوية",
+        aboutP1: "يوفر مركز جراحة اليد والكتف التخصصي أحدث طرق التشخيص والعلاج باستخدام فريق متمرس من جراحي العظام الحاصلين على الزمالة.",
+        aboutP2: "نؤمن بأن لكل مريض قصة فريدة، ويجب أن يُصمم العلاج وفقًا لحالته الفردية. من الإصابات الرياضية إلى الأمراض المزمنة، نحن بجانبكم.",
+        stat1: "سنوات الخبرة",
+        stat2: "عمليات ناجحة",
+        stat3: "رضا المرضى",
+        servicesLabel: "خدماتنا",
+        servicesTitle: "خدمات المركز التخصصية",
+        servicesDesc: "مجموعة كاملة من الخدمات التشخيصية والعلاجية والجراحية لليد والمعصم والكوع والكتف",
+        srv1Title: "جراحة اليد والمعصم",
+        srv1Desc: "علاج متلازمة النفق الرسغي وإصابات الأوتار والكسور والتشوهات الخلقية بتقنيات المجهر",
+        srv2Title: "جراحة الكتف والكوع",
+        srv2Desc: "منظار الكتف وإصلاح تمزق الكفة المدورة والخلع المتكرر واستبدال مفصل الكتف",
+        srv3Title: "الإصابات الرياضية",
+        srv3Desc: "تشخيص وعلاج متخصص لإصابات الأطراف العلوية الرياضية مع العودة السريعة للنشاط",
+        srv4Title: "جراحة الأعصاب الطرفية",
+        srv4Desc: "إصلاح إصابات الأعصاب ونقل الأوتار واستعادة وظيفة اليد بعد الإصابات الشديدة",
+        srv5Title: "العلاجات غير الجراحية",
+        srv5Desc: "العلاج الطبيعي التخصصي والحقن الموجه بالموجات فوق الصوتية وإعادة التأهيل المتقدمة",
+        srv6Title: "الاستشارة والتشخيص",
+        srv6Desc: "تقييم دقيق بالتصوير المتقدم وتخطيط علاجي مخصص",
+        doctorsLabel: "الفريق الطبي",
+        doctorsTitle: "جراحونا المتخصصون",
+        doctorsDesc: "فريق من أفضل جراحي اليد والكتف الحاصلين على الزمالة",
+        doc1Name: "أخصائي جراحة اليد",
+        doc1Spec: "زمالة جراحة اليد والأعصاب الطرفية",
+        doc1Desc: "أكثر من ١٥ عامًا من الخبرة في جراحات اليد المعقدة والجراحة المجهرية",
+        doc2Name: "أخصائي جراحة الكتف",
+        doc2Spec: "زمالة جراحة الكتف والكوع",
+        doc2Desc: "متخصص في المنظار واستبدال مفصل الكتف بنتائج متميزة",
+        doc3Name: "أخصائي جراحة العظام",
+        doc3Spec: "زمالة جراحة الأطراف العلوية",
+        doc3Desc: "خبرة في الإصابات الرياضية وإصلاح الأوتار والأربطة",
+        doc4Name: "الطبيب الرابع (الاسم)",
+        doc4Spec: "التخصص (يضاف لاحقاً)",
+        doc4Desc: "نبذة (تضاف لاحقاً)",
+        ctaTitle: "هل أنتم مستعدون للعودة إلى حياة نشطة؟",
+        ctaDesc: "احجزوا موعد الاستشارة اليوم واتخذوا الخطوة الأولى نحو الشفاء.",
+        ctaBtn: "حجز موعد مجاني",
+        contactLabel: "اتصل بنا",
+        contactTitle: "حجز الموعد والتواصل",
+        contactDesc: "تواصلوا معنا للحصول على موعد أو استشارة",
+        contactInfoTitle: "معلومات الاتصال",
+        phoneLabel: "الهاتف",
+        emailLabel: "البريد الإلكتروني",
+        addressLabel: "العنوان",
+        addressValue: "طهران، إيران",
+        hoursLabel: "ساعات العمل",
+        hoursValue: "السبت–الأربعاء: ٩ صباحًا – ٧ مساءً",
+        formName: "الاسم الكامل",
+        formPhone: "رقم الهاتف",
+        formService: "نوع الخدمة",
+        formOpt1: "استشارة عامة",
+        formOpt2: "جراحة اليد",
+        formOpt3: "جراحة الكتف",
+        formOpt4: "إصابة رياضية",
+        formMessage: "الرسالة (اختياري)",
+        formSubmit: "إرسال طلب الموعد",
+        formSuccess: "تم تسجيل طلبكم بنجاح. سنتواصل معكم قريبًا.",
+        footerDesc: "مركز متخصص في جراحة العظام لليد والكتف والأطراف العلوية مع فريق متمرس ومعدات متقدمة.",
+        footerLinks: "روابط سريعة",
+        footerServices: "الخدمات",
+        footerContact: "اتصل",
+        copyright: "© ٢٠٢٥ مركز جراحة اليد والكتف. جميع الحقوق محفوظة."
+      }
+    };
+
+    let currentLang = 'fa';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+      const dir = (lang === 'en') ? 'ltr' : 'rtl';
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = dir;
+      document.body.dir = dir;
+      document.body.lang = lang;
+
+      // Update all elements with data-i18n
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) {
+          el.textContent = t[key];
+        }
+      });
+
+      // Update lang buttons
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+    }
+
+    // Language switcher
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+    });
+
+    // Mobile menu
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('nav').classList.toggle('open');
+    });
+
+    // Header scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Smooth active nav
+    document.querySelectorAll('.nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('nav').classList.remove('open');
+      });
+    });
+
+    // Scroll reveal for the four feature cards. Replays naturally in both directions.
+    const featureCards = document.querySelectorAll('.feature-card');
+    if ('IntersectionObserver' in window) {
+      const featureObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('is-visible', entry.isIntersecting);
+        });
+      }, {
+        threshold: 0.18,
+        rootMargin: '0px 0px -35px 0px'
+      });
+
+      featureCards.forEach((card) => featureObserver.observe(card));
+    } else {
+      featureCards.forEach((card) => card.classList.add('is-visible'));
+    }
+
+    // Reveal major page content on scroll in both directions.
+    const revealTargets = document.querySelectorAll(
+      '.section-header, .about-grid, .stat-item, .service-card, .doctor-card, .contact-grid, .cta-inner'
+    );
+    revealTargets.forEach((element, index) => {
+      element.classList.add('scroll-reveal');
+      if (element.matches('.about-grid')) {
+        element.classList.add('from-right');
+      } else if (index % 2 === 1) {
+        element.classList.add('from-left');
+      } else {
+        element.classList.add('from-right');
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      const pageRevealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('is-in-view', entry.isIntersecting);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -45px 0px' });
+      revealTargets.forEach((element) => pageRevealObserver.observe(element));
+    } else {
+      revealTargets.forEach((element) => element.classList.add('is-in-view'));
+    }
+
+    // Init
+    setLanguage('fa');
+  </script>
+</body>
+</html>
